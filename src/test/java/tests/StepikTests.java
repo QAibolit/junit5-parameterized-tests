@@ -32,7 +32,7 @@ public class StepikTests extends BaseTest {
             "Java, 80000, 1",
             "C#, 50000, 10"
     })
-    @ParameterizedTest(name = "Поиск курсов по '{0}' и по цене, большей {1}")
+    @ParameterizedTest(name = "Поиск курсов по '{0}' по цене, большей {1}")
     public void findCoursesBySubjectNameAndPriceTest(String subject, String price, int searchItemCount) {
         stepikMainPage.openPage()
                 .searchSubjectBySearchField(subject)
@@ -43,7 +43,7 @@ public class StepikTests extends BaseTest {
 
     @Tag("Regress")
     @ValueSource(strings = {"Go", "Linux", "C#"})
-    @ParameterizedTest(name = "Поиск самых полпулярных курсов по '{0}'")
+    @ParameterizedTest(name = "Просмотр самых полпулярных курсов по '{0}'")
     public void findPopularCoursesBySubjectNameTest(String subject) {
         stepikMainPage.openPage()
                 .searchPopularCoursesByName(subject)
