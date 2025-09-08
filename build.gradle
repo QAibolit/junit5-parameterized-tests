@@ -17,3 +17,23 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+
+tasks.register("Smoke", Test) {
+    testLogging {
+        events "passed", "skipped", "failed", "standardOut", "standardError"
+        exceptionFormat "full"
+    }
+    useJUnitPlatform {
+        includeTags("Smoke")
+    }
+}
+
+tasks.register("Regress", Test) {
+    testLogging {
+        events "passed", "skipped", "failed", "standardOut", "standardError"
+        exceptionFormat "full"
+    }
+    useJUnitPlatform {
+        includeTags("Regress")
+    }
+}
